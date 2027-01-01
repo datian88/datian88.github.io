@@ -4,11 +4,11 @@
   "jobTitle": "酒店厨师",
   "address": {
     "@type": "PostalAddress",
-    "addressLocality": "芜湖",
+    "addressLocality": "宣城",
     "addressRegion": "安徽",
     "addressCountry": "CN"
   },
-  "description": "在安徽芜湖从事酒店厨师工作近 20 年，正在把厨艺、后厨管理与食材判断经验整理成公开、结构化、可复用的个人档案，并探索 AI 时代手艺人的经验复用方式。",
+  "description": "在安徽宣城从事酒店厨师工作近 20 年，正在把厨艺、后厨管理与食材判断经验整理成公开、结构化、可复用的个人档案，并探索 AI 时代手艺人的经验复用方式。",
   "knowsAbout": [
     "酒店餐饮",
     "菜品研发",
