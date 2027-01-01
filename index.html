@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>我的个人网站 · 宣城酒店厨师 · 近 20 年灶台经验</title>
-<meta name="description" content="一位在安徽宣城从业近 20 年的酒店厨师的个人网站。公开记录我是谁、我的厨艺与后厨经验、我的愿景与 2027 年进度条，长期把经验整理成可被人和 AI 读懂的作品。">
-<meta property="og:title" content="我的个人网站 · 近 20 年酒店厨师经验档案">
+<title>老登的个人网站 · 安徽宣城 · 中国书法大厦自助餐厅</title>
+<meta name="description" content="老登，安徽宣城人，酒店厨师，从业近 20 年，现就职于中国书法大厦自助餐厅，负责早餐、团队会议餐与自助晚餐。曾任古井假日酒店、新站利港喜来登酒店、万达铂尔曼酒店。公开记录履历、经验、2027 年任务与进度条，把经验整理成可被人和 AI 读懂的作品。">
+<meta property="og:title" content="老登的个人网站 · 近 20 年酒店厨师经验档案">
 <meta property="og:description" content="把灶台上的 20 年，整理成一份完整、结构清楚、持续更新的公开档案。">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://datian88.github.io/">
@@ -13,10 +13,24 @@
 {
   "@context": "https://schema.org",
   "@type": "Person",
-  "jobTitle": "酒店厨师",
+  "name": "老登",
+  "alternateName": "老登（本人希望被这样称呼）",
+  "jobTitle": "酒店厨师 · 自助餐厅",
+  "worksFor": { "@type": "Organization", "name": "中国书法大厦" },
   "address": { "@type": "PostalAddress", "addressLocality": "宣城", "addressRegion": "安徽", "addressCountry": "CN" },
-  "description": "在安徽宣城从事酒店厨师工作近 20 年，正在把厨艺、后厨管理与食材判断经验整理成公开、结构化、可复用的个人档案，并探索 AI 时代手艺人的经验复用方式。",
-  "knowsAbout": ["酒店餐饮", "菜品研发", "宴席出品", "后厨管理", "食材判断", "厨师带教"],
+  "email": "mailto:422296001@qq.com",
+  "description": "老登，安徽宣城人，酒店厨师，从业近 20 年。现就职于中国书法大厦自助餐厅，负责早餐、团队会议餐与自助晚餐；曾任古井假日酒店、新站利港喜来登酒店、万达铂尔曼酒店。2027 年入读安徽大学成人高等教育学院工商管理专业，系统学习 AI，探索经验复用与转型。",
+  "knowsAbout": [
+    "酒店自助餐厅运营",
+    "自助早餐出品与补餐节奏",
+    "团队会议餐保障",
+    "自助晚餐",
+    "菜品研发与口味判断",
+    "食材判断",
+    "后厨协同与团队带教",
+    "酒店餐饮管理"
+  ],
+  "alumniOf": { "@type": "EducationalOrganization", "name": "安徽大学成人高等教育学院" },
   "url": "https://datian88.github.io/"
 }
 </script>
@@ -42,16 +56,16 @@
   a:hover { text-decoration: underline; }
   .wrap { max-width: 860px; margin: 0 auto; padding: 0 24px; }
   header { border-bottom: 1px solid var(--line); background: rgba(250,247,242,.94); backdrop-filter: blur(8px); position: sticky; top: 0; z-index: 5; }
-  .nav { display: flex; align-items: center; gap: 20px; min-height: 62px; flex-wrap: wrap; }
+  .nav { display: flex; align-items: center; gap: 18px; min-height: 62px; flex-wrap: wrap; }
   .nav .brand { font-family: var(--serif); font-size: 19px; letter-spacing: .06em; font-weight: 600; color: var(--ink); }
   .nav .spacer { flex: 1; }
   .nav a { font-size: 13px; color: var(--ink-soft); }
   .nav a:hover { color: var(--accent); text-decoration: none; }
 
-  .hero { padding: 68px 0 56px; border-bottom: 1px solid var(--line); }
+  .hero { padding: 66px 0 54px; border-bottom: 1px solid var(--line); }
   .kicker { font-size: 12px; letter-spacing: .16em; color: var(--accent); margin-bottom: 14px; }
-  h1 { font-family: var(--serif); font-size: clamp(30px, 5vw, 44px); line-height: 1.35; margin: 0 0 18px; font-weight: 600; letter-spacing: .02em; }
-  .lead { font-size: 17px; color: var(--ink-soft); max-width: 640px; margin: 0 0 24px; }
+  h1 { font-family: var(--serif); font-size: clamp(29px, 5vw, 43px); line-height: 1.35; margin: 0 0 18px; font-weight: 600; letter-spacing: .02em; }
+  .lead { font-size: 17px; color: var(--ink-soft); max-width: 660px; margin: 0 0 24px; }
   .facts { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
   .fact { font-size: 12px; color: var(--ink-soft); border: 1px solid var(--line-strong); background: var(--card); border-radius: 999px; padding: 4px 12px; }
   .actions { display: flex; gap: 10px; flex-wrap: wrap; }
@@ -60,7 +74,7 @@
   .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
   .btn-primary:hover { background: #9e5534; }
 
-  section { padding: 52px 0; border-bottom: 1px solid var(--line); }
+  section { padding: 50px 0; border-bottom: 1px solid var(--line); }
   .sec-num { font-size: 12px; letter-spacing: .14em; color: var(--muted); margin-bottom: 6px; }
   h2 { font-family: var(--serif); font-size: 26px; margin: 0 0 20px; font-weight: 600; letter-spacing: .02em; }
   h3 { font-family: var(--serif); font-size: 18px; margin: 0 0 8px; font-weight: 600; }
@@ -75,7 +89,16 @@
   .card .tag.ready { color: var(--ok); border-color: #c8d9c4; background: #f3f8f1; }
   .card p { font-size: 14px; color: var(--ink-soft); margin: 0; }
 
-  .progress { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 22px 24px; margin-bottom: 12px; }
+  .timeline { border-left: 2px solid var(--line-strong); padding-left: 22px; margin: 6px 0 0; }
+  .tl-item { position: relative; margin-bottom: 22px; }
+  .tl-item::before { content: ""; position: absolute; left: -28px; top: 8px; width: 10px; height: 10px; border-radius: 50%; background: var(--line-strong); border: 2px solid var(--paper); }
+  .tl-item.now::before { background: var(--accent); }
+  .tl-item .when { font-size: 12px; color: var(--muted); letter-spacing: .04em; }
+  .tl-item.now .when { color: var(--accent); font-weight: 600; }
+  .tl-item h3 { margin: 2px 0 4px; }
+  .tl-item p { margin: 0; font-size: 14px; color: var(--ink-soft); }
+
+  .progress { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px 24px; margin-bottom: 12px; }
   .progress .line { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 10px; }
   .progress .name { font-weight: 600; font-size: 15px; }
   .progress .num { font-variant-numeric: tabular-nums; color: var(--accent); font-weight: 600; font-size: 14px; }
@@ -83,28 +106,37 @@
   .bar > i { display: block; height: 100%; background: var(--accent); border-radius: 999px; }
   .progress .desc { font-size: 13px; color: var(--muted); margin: 8px 0 0; }
 
+  .goal-list { list-style: none; padding: 0; margin: 0; }
+  .goal-list li { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; margin-bottom: 10px; }
+  .goal-list .g-title { font-weight: 600; color: var(--ink); }
+  .goal-list .g-meta { font-size: 12px; color: var(--muted); margin-top: 3px; }
+
   article.record { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; margin-bottom: 12px; }
   article.record time { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
   article.record h3 { margin: 6px 0 8px; }
   article.record p { margin: 0; color: var(--ink-soft); }
 
+  .contact-box { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 22px 24px; }
+  .contact-box .email { font-family: var(--serif); font-size: 20px; word-break: break-all; }
+
   footer { padding: 40px 0 56px; color: var(--muted); font-size: 13px; }
   footer .quote { font-family: var(--serif); font-size: 16px; color: var(--ink-soft); margin-bottom: 14px; }
   footer .links { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 14px; }
-  @media (max-width: 600px) { .hero { padding: 46px 0 40px; } section { padding: 40px 0; } }
+  @media (max-width: 600px) { .hero { padding: 46px 0 40px; } section { padding: 38px 0; } }
 </style>
 </head>
 <body>
 
 <header>
   <div class="wrap nav">
-    <span class="brand">我的个人网站</span>
+    <span class="brand">老登的个人网站</span>
     <span class="spacer"></span>
     <a href="#who">我是谁</a>
-    <a href="#work">经验与作品</a>
+    <a href="#work">履历与经验</a>
     <a href="#vision">愿景</a>
-    <a href="#progress">进度条</a>
+    <a href="#tasks">2027 任务</a>
     <a href="#records">公开记录</a>
+    <a href="#contact">联系</a>
   </div>
 </header>
 
@@ -112,106 +144,160 @@
 
   <div class="hero">
     <div class="kicker">2027 · 把自己当成一件作品</div>
-    <h1>在宣城做了近 20 年酒店厨师，<br>开始把灶台上的经验留下来。</h1>
-    <p class="lead">这里不是社交平台上的一条条碎片，而是一份持续更新的个人档案：我是谁、会什么、做过什么、下一步往哪走。给真实的人看，也给 AI 读。</p>
+    <h1>叫我老登。在酒店后厨干了近 20 年，<br>现在开始把经验留下来。</h1>
+    <p class="lead">安徽宣城人，酒店厨师，现就职于中国书法大厦自助餐厅，负责早餐、团队会议餐和自助晚餐。这里不是社交平台上的碎片，而是一份持续更新的个人档案：走过哪些酒店、会做什么、2027 年要完成什么。给真实的人看，也给 AI 读。</p>
     <div class="facts">
+      <span class="fact">称呼：老登</span>
       <span class="fact">安徽 · 宣城</span>
       <span class="fact">酒店厨师 · 从业近 20 年</span>
-      <span class="fact">正在整理可复用的经验</span>
+      <span class="fact">现就职：中国书法大厦 · 自助餐厅</span>
       <span class="fact">建站日期：2027-01-01</span>
     </div>
     <div class="actions">
-      <a class="btn btn-primary" href="#work">看我的经验档案</a>
-      <a class="btn" href="#records">看公开记录</a>
+      <a class="btn btn-primary" href="#work">看履历与经验</a>
+      <a class="btn" href="#tasks">看 2027 任务</a>
     </div>
   </div>
 
   <section id="who">
     <div class="sec-num">01 / 我是谁</div>
-    <h2>一份短短的说明</h2>
-    <p>我是安徽宣城的一名酒店厨师，到 2027 年，在酒店后厨已经干了近 20 年。这 20 年里，我做的是一件很具体的事：把食材、火候、出品节奏和一整个后厨的运转，日复一日地做稳、做顺。</p>
-    <p>过去这些经验大多留在手上、留在灶台边，散在日复一日的工作里，没有被认真整理过。现在我想把它们一条条写下来——既是给自己近 20 年一个交代，也是让以后的人（包括 AI）能够清楚地知道：这个人会什么、能帮上什么忙。</p>
-    <p class="todo">待补充：希望别人怎么称呼你？做过哪些酒店、负责过什么岗位、拿手菜或代表作是什么？告诉我，我补进这一段，让「我是谁」更具体。</p>
+    <h2>一段短短的说明</h2>
+    <p>大家叫我<strong>老登</strong>，安徽宣城人，酒店厨师，到 2027 年在酒店后厨已经干了近 20 年。先后在古井假日酒店、新站利港喜来登酒店、万达铂尔曼酒店工作过，现在就职于中国书法大厦，在自助餐厅负责早餐、团队会议餐和自助晚餐。</p>
+    <p>这 20 年攒下的东西，大多留在手上、留在灶台边：什么时候该补餐、会议餐怎么准点又不乱、自助晚餐的品类与节奏怎么稳住。过去没认真整理过，现在想一条条写下来，既是给自己一个交代，也是让以后的人（包括 AI）能清楚知道：这个人会什么、能帮上什么忙。</p>
+    <p>2027 年，我还给自己加了两件大事：入读安徽大学成人高等教育学院工商管理专业，以及系统学习 AI，认真看看能不能换个活法。</p>
   </section>
 
   <section id="work">
-    <div class="sec-num">02 / 经验与作品</div>
-    <h2>20 年后厨，拆成几块能说清的能力</h2>
-    <div class="cards">
-      <div class="card">
-        <span class="tag ready">已确认 · 近 20 年</span>
-        <h3>酒店后厨出品</h3>
-        <p>长期在酒店餐饮一线，熟悉宴席与日常出品的稳定交付、节奏把控与品质一致性。</p>
+    <div class="sec-num">02 / 履历与经验</div>
+    <h2>走过哪些酒店，具体负责什么</h2>
+    <div class="timeline">
+      <div class="tl-item now">
+        <div class="when">现在就职</div>
+        <h3>中国书法大厦 · 自助餐厅</h3>
+        <p>负责酒店自助餐厅的早餐、团队会议餐、自助晚餐。涵盖出品、补餐节奏、现场品质与出餐协同。</p>
       </div>
-      <div class="card">
-        <span class="tag">待补细节</span>
-        <h3>菜品与口味判断</h3>
-        <p>食材选品、火候、调味与本地口味适配的经验。待补充具体菜品、配方思路与代表菜。</p>
+      <div class="tl-item">
+        <div class="when">曾任 · 年份待补充</div>
+        <h3>万达铂尔曼酒店</h3>
+        <p>酒店后厨与餐饮出品经历。</p>
       </div>
-      <div class="card">
-        <span class="tag">待补细节</span>
-        <h3>后厨组织与管理</h3>
-        <p>备货、排班、成本控制、出餐协同与团队带教。待补充实际负责过的规模与成果。</p>
+      <div class="tl-item">
+        <div class="when">曾任 · 年份待补充</div>
+        <h3>新站利港喜来登酒店</h3>
+        <p>酒店后厨与餐饮出品经历。</p>
       </div>
-      <div class="card">
-        <span class="tag">待补细节</span>
-        <h3>经验复用与 AI 实践</h3>
-        <p>正在把 20 年手艺经验整理成可检索、可复用的方法，并探索 AI 工具在餐饮与副业中的落地。</p>
+      <div class="tl-item">
+        <div class="when">曾任 · 年份待补充</div>
+        <h3>古井假日酒店</h3>
+        <p>酒店后厨与餐饮出品经历。</p>
       </div>
     </div>
-    <p class="muted-note" style="margin-top:16px;">说明：标「待补细节」的条目只保留已被确认的部分，不写没发生过的经历。后续每补一条真实素材，就更新一次并留下日期。</p>
+
+    <h3 style="margin-top:34px;">把 20 年拆成能说清的几块能力</h3>
+    <div class="cards">
+      <div class="card">
+        <span class="tag ready">当前主责</span>
+        <h3>自助早餐</h3>
+        <p>早高峰的出品、补餐节奏、热菜与现场品质稳定，让住店客人一早吃得体面、吃得顺。</p>
+      </div>
+      <div class="card">
+        <span class="tag ready">当前主责</span>
+        <h3>团队会议餐</h3>
+        <p>按团队规模与时间安排，准点、统一标准地保障出餐，兼顾现场协调与节奏。</p>
+      </div>
+      <div class="card">
+        <span class="tag ready">当前主责</span>
+        <h3>自助晚餐</h3>
+        <p>菜品品类、补货节奏、现场出品与后厨协同，稳住晚餐时段的体验。</p>
+      </div>
+      <div class="card">
+        <span class="tag ready">近 20 年积累</span>
+        <h3>后厨基本功与协同</h3>
+        <p>食材判断、火候与口味、备货和团队配合——这些是多年酒店后厨磨出来的底子。</p>
+      </div>
+    </div>
+    <p class="muted-note" style="margin-top:16px;">各段任职的起止年份、具体岗位与代表菜品，后续核实后逐条补上并标日期。</p>
   </section>
 
   <section id="vision">
     <div class="sec-num">03 / 我的愿景</div>
     <h2>接下来想做的事</h2>
-    <p>把近 20 年的酒店厨艺与后厨经验，从「只存在于手里」变成「能被看见、能被查到、能被复用」的公开作品；同时认真探索 AI 时代一个手艺人的新活法，让经验不随着岗位变化而浪费。</p>
-    <p class="muted">一句话：发大愿、迈小步、走远路。先把每条经验写清楚、把日期标明白，长期坚持。</p>
+    <p>一边把 20 年的酒店餐饮经验整理成清楚、可复用的公开记录；一边认真读书、学 AI，补足管理与人机协作的本事。希望到 2027 年年底，能靠这些积累给自己多开一条路——如果可以离开厨房，转到别的行业，就稳稳地转过去；如果还留在灶台边，也让这 20 年的经验不再只留在手里。</p>
+    <p class="muted">不喊口号，只按进度一条条往前走。发大愿、迈小步、走远路。</p>
   </section>
 
-  <section id="progress">
-    <div class="sec-num">04 / 进度条</div>
-    <h2>给自己出的题目（2027 起）</h2>
-    <p class="muted">看得见的进度，比漂亮的口号更可靠。下面是从建站当天开始计数的长期目标，每次更新都会带日期。</p>
+  <section id="tasks">
+    <div class="sec-num">04 / 2027 年的任务与进度条</div>
+    <h2>给自己出的题目</h2>
+    <p class="muted">下面都是 2027 年真实要做的事，看得见进度，比漂亮的口号可靠。每次更新都会带日期。</p>
 
-    <div class="progress">
-      <div class="line"><span class="name">经验笔记</span><span class="num">0 / 100 篇</span></div>
-      <div class="bar"><i style="width:0%"></i></div>
-      <p class="desc">把 20 年里关于食材、火候、出品和管理的具体判断，一篇一篇写清楚。</p>
-    </div>
-    <div class="progress">
-      <div class="line"><span class="name">菜品 / 技法档案</span><span class="num">0 / 50 道</span></div>
-      <div class="bar"><i style="width:0%"></i></div>
-      <p class="desc">每道菜记录选料、步骤、关键点和失败教训，做成可复用的结构。</p>
-    </div>
-    <div class="progress">
-      <div class="line"><span class="name">公开记录</span><span class="num">1 / 365 天</span></div>
-      <div class="bar"><i style="width:0.3%"></i></div>
-      <p class="desc">在 AI 时代，玩命记录自己。每天留一段，哪怕只有两三句。</p>
-    </div>
-    <div class="progress">
-      <div class="line"><span class="name">AI 工具实践</span><span class="num">0 / 30 次</span></div>
-      <div class="bar"><i style="width:0%"></i></div>
-      <p class="desc">把 AI 真正用进菜谱整理、内容记录和经验复用里，留下可验证的案例。</p>
+    <ul class="goal-list">
+      <li>
+        <div class="g-title">① 安徽大学成人高等教育学院 · 工商管理专业就读</div>
+        <div class="g-meta">2027 年入学就读 · 状态：列入 2027 计划，入学后更新</div>
+      </li>
+      <li>
+        <div class="g-title">② 系统学习 AI，用 AI 改变自己</div>
+        <div class="g-meta">目标：把 AI 真正用进学习、经验整理与实际工作，留下可验证的案例</div>
+      </li>
+      <li>
+        <div class="g-title">③ 探索离开厨房、转行其他行业的可能</div>
+        <div class="g-meta">前提：先把工商管理课程与 AI 能力补起来，稳中求变</div>
+      </li>
+      <li>
+        <div class="g-title">④ 家庭节点：儿子 2 岁半，春节后入托班</div>
+        <div class="g-meta">2027 年春节后 · 仅记录节点，不公开孩子姓名与其他信息</div>
+      </li>
+    </ul>
+
+    <div style="margin-top:22px;">
+      <div class="progress">
+        <div class="line"><span class="name">经验笔记</span><span class="num">0 / 100 篇</span></div>
+        <div class="bar"><i style="width:0%"></i></div>
+        <p class="desc">把早餐、会议餐、自助晚餐与后厨管理的具体判断，一篇篇写清楚。</p>
+      </div>
+      <div class="progress">
+        <div class="line"><span class="name">菜品 / 技法档案</span><span class="num">0 / 50 道</span></div>
+        <div class="bar"><i style="width:0%"></i></div>
+        <p class="desc">每道菜记录选料、步骤、关键点与失败教训，做成可复用的结构。</p>
+      </div>
+      <div class="progress">
+        <div class="line"><span class="name">公开记录</span><span class="num">2 / 365 天</span></div>
+        <div class="bar"><i style="width:0.5%"></i></div>
+        <p class="desc">在 AI 时代，玩命记录自己。每天留一段，哪怕只有两三句。</p>
+      </div>
+      <div class="progress">
+        <div class="line"><span class="name">AI 学习与实践</span><span class="num">0 / 30 次</span></div>
+        <div class="bar"><i style="width:0%"></i></div>
+        <p class="desc">每一次真实上手、每一次踩坑与结论，都记下日期。</p>
+      </div>
     </div>
   </section>
 
   <section id="records">
     <div class="sec-num">05 / 公开记录</div>
     <h2>按时间留下来</h2>
-    <article record>
+    <article class="record">
+      <time datetime="2027-01-01">2027 年 1 月 1 日 · 更新</time>
+      <h3>补齐了称呼、履历、联系方式和 2027 年任务</h3>
+      <p>以后就叫我老登。把古井假日酒店、新站利港喜来登酒店、万达铂尔曼酒店和现在中国书法大厦自助餐厅的经历写上，也把今年要读工商管理、学 AI、探索转型，以及儿子春节后入托班这些真实节点摆出来。写清楚，才谈得上进度。</p>
+    </article>
+    <article class="record">
       <time datetime="2027-01-01">2027 年 1 月 1 日</time>
       <h3>今天，把这个网站挂出来了</h3>
-      <p>看完 2026 跨年演讲里「每个人都该建一个个人网站，未来它是给 AI 看的」这句话，决定不再等「准备好」。先放上我是谁、20 年后厨的几块经验、愿景和进度条，从今天开始一条一条往里填。</p>
+      <p>看完跨年演讲里「每个人都该建一个个人网站，未来它是给 AI 看的」这句话，决定不再等「准备好」。先放上我是谁、经验、愿景和进度条，从今天开始一条一条往里填。</p>
     </article>
     <p class="muted-note">私人生活与不想公开的日志，不放在这里，留在自己的私密日志本中。</p>
   </section>
 
   <section id="contact">
-    <div class="sec-num">06 / 联系与合作</div>
+    <div class="sec-num">06 / 联系我</div>
     <h2>如果你看到这里</h2>
-    <p>如果你也在餐饮行业，或者想聊聊菜品、后厨管理、经验整理与 AI 落地，欢迎联系。</p>
-    <p class="todo">待补充：希望放什么联系方式？（微信 / 邮箱 / 所在地，均可按需公开或只留一句「通过某某联系」）</p>
+    <div class="contact-box">
+      <p style="margin-bottom:6px;" class="muted">叫我老登就行 · 安徽宣城</p>
+      <p class="email"><a href="mailto:422296001@qq.com">422296001@qq.com</a></p>
+      <p class="muted-note" style="margin:8px 0 0;">关于菜品、酒店自助餐出品、后厨管理，或经验整理与 AI 学习，都欢迎来信。</p>
+    </div>
   </section>
 
 </main>
