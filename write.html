@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>写一条公开记录 · 老登的个人网站</title>
+<style>
+  :root {
+    --paper: #faf7f2;
+    --card: #fffdf9;
+    --ink: #2f2a24;
+    --ink-soft: #5d554b;
+    --muted: #958b7e;
+    --line: #e8e0d5;
+    --line-strong: #d8ccbc;
+    --accent: #b4643f;
+    --accent-soft: #f6ebe3;
+    --ok: #5e7d5a;
+    --err: #b44b3c;
+    --serif: "Songti SC", "STSong", "Noto Serif SC", Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 15px; line-height: 1.75; -webkit-font-smoothing: antialiased; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+  header { border-bottom: 1px solid var(--line); background: rgba(250,247,242,.94); backdrop-filter: blur(8px); }
+  .nav { display: flex; align-items: center; gap: 18px; min-height: 62px; flex-wrap: wrap; }
+  .nav .brand { font-family: var(--serif); font-size: 19px; letter-spacing: .06em; font-weight: 600; color: var(--ink); }
+  .nav .spacer { flex: 1; }
+  .nav a { font-size: 13px; color: var(--ink-soft); }
+  .nav a:hover { color: var(--accent); text-decoration: none; }
+  main { padding: 42px 0 70px; }
+  .kicker { font-size: 12px; letter-spacing: .16em; color: var(--accent); margin-bottom: 10px; }
+  h1 { font-family: var(--serif); font-size: clamp(26px, 5vw, 36px); margin: 0 0 12px; font-weight: 600; }
+  h2 { font-family: var(--serif); font-size: 21px; margin: 0 0 14px; font-weight: 600; }
+  .lead { color: var(--ink-soft); margin: 0 0 28px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 24px; margin-bottom: 18px; }
+  label { display: block; font-size: 13px; font-weight: 600; color: var(--ink-soft); margin: 0 0 6px; }
+  .field { margin-bottom: 18px; }
+  input[type=text], input[type=date], input[type=password], textarea {
+    width: 100%; border: 1px solid var(--line-strong); background: #fff; color: var(--ink);
+    border-radius: 8px; padding: 10px 12px; font: inherit; font-size: 15px; outline: none;
+  }
+  textarea { min-height: 160px; resize: vertical; line-height: 1.7; }
+  input:focus, textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(180,100,63,.12); }
+  .hint { font-size: 12px; color: var(--muted); margin-top: 5px; }
+  .actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 8px; }
+  .btn { display: inline-block; border: 1px solid var(--line-strong); background: var(--card); color: var(--ink-soft);
+    padding: 9px 18px; border-radius: 8px; font-size: 14px; cursor: pointer; font-family: inherit; }
+  .btn:hover { background: #f6efe6; text-decoration: none; }
+  .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn-primary:hover { background: #9e5534; }
+  .btn:disabled { opacity: .55; cursor: not-allowed; }
+  .btn-sm { padding: 4px 10px; font-size: 12px; }
+  .msg { border-radius: 8px; padding: 12px 15px; font-size: 14px; margin: 14px 0; display: none; }
+  .msg.ok { display: block; background: #f1f7ef; border: 1px solid #c8d9c4; color: #3e5d3a; }
+  .msg.err { display: block; background: #fdf1ee; border: 1px solid #eac7bf; color: var(--err); }
+  details { border: 1px solid var(--line); border-radius: 8px; background: #fdfaf5; padding: 10px 14px; margin-bottom: 14px; }
+  summary { cursor: pointer; font-size: 13px; color: var(--accent); font-weight: 600; }
+  details ol { padding-left: 20px; margin: 10px 0 0; font-size: 13px; color: var(--ink-soft); }
+  details li { margin-bottom: 6px; }
+  .token-status { font-size: 12px; margin-top: 6px; }
+  .token-status.on { color: var(--ok); }
+  .token-status.off { color: var(--muted); }
+  .rec { border-bottom: 1px solid var(--line); padding: 12px 0; display: flex; gap: 12px; align-items: flex-start; }
+  .rec:last-child { border-bottom: 0; }
+  .rec-body { flex: 1; min-width: 0; }
+  .rec time { font-size: 12px; color: var(--muted); }
+  .rec h3 { font-size: 15px; margin: 2px 0 4px; font-family: var(--serif); }
+  .rec p { margin: 0; font-size: 13px; color: var(--ink-soft); white-space: pre-wrap; }
+  .muted-note { color: var(--muted); font-size: 12px; }
+  footer { border-top: 1px solid var(--line); padding: 22px 0; color: var(--muted); font-size: 12px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <span class="brand">老登的个人网站</span>
+    <span class="spacer"></span>
+    <a href="./">← 返回主页</a>
+    <a href="./#records">看公开记录</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="kicker">自己动手 · 不用找人改代码</div>
+  <h1>写一条公开记录</h1>
+  <p class="lead">填好日期、标题和正文，点「发布」，这条记录会立刻出现在个人主页的「公开记录」里，也能被搜索引擎和 AI 读到。写错了可以自己在下面删掉。</p>
+
+  <div class="card">
+    <h2>第一次用：先填一次「通行令牌」</h2>
+    <p class="muted-note" style="margin-bottom:12px;">这个网站是纯静态页面，要让你自己能把内容写上去，需要一次性填一个 GitHub 通行令牌（相当于这间屋子的钥匙）。<strong>只需填一次</strong>，以后这台设备打开就自动记住。</p>
+    <details>
+      <summary>点这里看 5 步领取方法（大约 2 分钟）</summary>
+      <ol>
+        <li>打开 <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">领取令牌的官方页面</a>，用 datian88 账号登录 GitHub</li>
+        <li>Token name 填「老登网站记录」；Expiration 可选 90 days 或 No expiration</li>
+        <li>Repository access 选 <strong>Only select repositories</strong>，勾选 <code>datian88/datian88.github.io</code></li>
+        <li>往下找到 <strong>Repository permissions</strong> → <strong>Contents</strong>，选 <strong>Read and write</strong></li>
+        <li>拉到最底点 <strong>Generate token</strong>，复制那串 <code>github_pat_...</code>，粘贴到下面的输入框，点「记住令牌」</li>
+      </ol>
+      <p class="hint">令牌只保存在你这台设备的浏览器里，不发给任何第三方；权限只限这一个公开仓库。换手机或换浏览器时需要重新填一次。</p>
+    </details>
+    <div class="field">
+      <label for="token">GitHub 通行令牌</label>
+      <input type="password" id="token" placeholder="粘贴 github_pat_... 开头的一串字符" autocomplete="off">
+      <div class="token-status off" id="tokenStatus">尚未保存令牌</div>
+    </div>
+    <div class="actions">
+      <button class="btn" id="saveTokenBtn" type="button">记住这个令牌</button>
+      <button class="btn" id="clearTokenBtn" type="button">清除令牌</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>现在写一条</h2>
+    <div class="field">
+      <label for="date">日期</label>
+      <input type="date" id="date">
+    </div>
+    <div class="field">
+      <label for="title">标题</label>
+      <input type="text" id="title" placeholder="例如：今天练了一道新菜 / 报名工商管理了">
+    </div>
+    <div class="field">
+      <label for="content">正文</label>
+      <textarea id="content" placeholder="随便写，几句话也行。写清楚日期、做了什么、有什么收获，以后自己和 AI 都能查得到。"></textarea>
+      <div class="hint">只写你愿意公开的内容。私密的、不想给别人看的，请用页脚的「私密日志本」。</div>
+    </div>
+    <div id="msg" class="msg"></div>
+    <div class="actions">
+      <button class="btn btn-primary" id="publishBtn" type="button">发布到网站</button>
+      <span class="muted-note">发布后约几十秒内生效</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>已经发布的记录</h2>
+    <div id="existing">正在读取…</div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="./">← 回到老登的个人网站</a> · 私密内容请去 <a href="https://my-journal-28043.app.workbuddy.host/?sharecode=6IARKOBWMN">私密日志本</a>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var API = 'https://api.github.com/repos/datian88/datian88.github.io/contents/records.json';
+  var KEY = 'laodeng_github_token';
+  var $ = function (id) { return document.getElementById(id); };
+  var token = localStorage.getItem(KEY) || '';
+
+  function show(msg, type) {
+    var el = $('msg');
+    el.className = 'msg ' + type;
+    el.textContent = msg;
+  }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function fmtDate(d) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d || '');
+    return m ? m[1] + ' 年 ' + Number(m[2]) + ' 月 ' + Number(m[3]) + ' 日' : (d || '');
+  }
+  function b64ToUtf8(b64) {
+    var bin = atob(b64.replace(/\s/g, ''));
+    var bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder('utf-8').decode(bytes);
+  }
+  function utf8ToB64(str) {
+    var bytes = new TextEncoder().encode(str);
+    var bin = '';
+    for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin);
+  }
+  function headers() {
+    return { 'Authorization': 'Bearer ' + token, 'Accept': 'application/vnd.github+json', 'Content-Type': 'application/json' };
+  }
+  function refreshTokenUI() {
+    token = localStorage.getItem(KEY) || '';
+    $('token').value = token;
+    $('tokenStatus').className = 'token-status ' + (token ? 'on' : 'off');
+    $('tokenStatus').textContent = token ? '已保存令牌，可以直接发布' : '尚未保存令牌';
+  }
+  function friendly(err) {
+    var s = String(err && err.message || err);
+    if (/401|Bad credentials/i.test(s)) return '令牌不对或已过期，请重新领取并保存。';
+    if (/403|resource not accessible/i.test(s)) return '令牌权限不够，请确认 Contents 选了 Read and write，且只勾选了 datian88/datian88.github.io。';
+    if (/Failed to fetch|NetworkError/i.test(s)) return '网络连不上 GitHub，稍后再试，或换个网络。';
+    return '操作失败：' + s;
+  }
+  function loadRecords() {
+    return fetch(API + '?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (d) { return { sha: d.sha, list: JSON.parse(b64ToUtf8(d.content)) }; });
+  }
+  function renderList(list) {
+    var box = $('existing');
+    if (!list || !list.length) { box.innerHTML = '<p class="muted-note">还没有记录</p>'; return; }
+    box.innerHTML = list.map(function (it, i) {
+      return '<div class="rec"><div class="rec-body"><time datetime="' + esc(it.date) + '">' + esc(fmtDate(it.date)) +
+        '</time><h3>' + esc(it.title) + '</h3><p>' + esc(it.content) + '</p></div>' +
+        '<button class="btn btn-sm" type="button" data-del="' + i + '">删除</button></div>';
+    }).join('');
+  }
+  function commit(list, sha, message) {
+    return fetch(API, {
+      method: 'PUT',
+      headers: headers(),
+      body: JSON.stringify({ message: message, content: utf8ToB64(JSON.stringify(list, null, 2)), sha: sha })
+    }).then(function (r) {
+      if (!r.ok) return r.json().then(function (e) { throw new Error(e.message || 'HTTP ' + r.status); });
+      return r.json();
+    });
+  }
+
+  var today = new Date();
+  var y = today.getFullYear(), m = String(today.getMonth() + 1).padStart(2, '0'), d = String(today.getDate()).padStart(2, '0');
+  $('date').value = y + '-' + m + '-' + d;
+  refreshTokenUI();
+
+  $('saveTokenBtn').onclick = function () {
+    var v = $('token').value.trim();
+    if (!v) { show('请先粘贴令牌。', 'err'); return; }
+    localStorage.setItem(KEY, v);
+    refreshTokenUI();
+    show('令牌已保存在这台设备上，现在可以写记录了。', 'ok');
+  };
+  $('clearTokenBtn').onclick = function () {
+    localStorage.removeItem(KEY);
+    refreshTokenUI();
+    show('令牌已清除。', 'ok');
+  };
+  $('publishBtn').onclick = function () {
+    var title = $('title').value.trim(), content = $('content').value.trim(), date = $('date').value;
+    if (!token) { show('还没填令牌，请先在上面「第一次用」那里填一次。', 'err'); return; }
+    if (!title) { show('给这条记录起个标题吧。', 'err'); return; }
+    if (!content) { show('正文还是空的，写几句再发。', 'err'); return; }
+    $('publishBtn').disabled = true;
+    $('publishBtn').textContent = '正在发布…';
+    loadRecords().then(function (cur) {
+      var item = { date: date, title: title, content: content };
+      var list = [item].concat(cur.list);
+      return commit(list, cur.sha, '新增公开记录：' + title).then(function () { return list; });
+    }).then(function (list) {
+      renderList(list);
+      $('title').value = '';
+      $('content').value = '';
+      show('发布成功！打开 <a href="./#records">主页的公开记录</a> 就能看到（约几十秒后生效）。', 'ok');
+    }).catch(function (e) {
+      show(friendly(e), 'err');
+    }).finally(function () {
+      $('publishBtn').disabled = false;
+      $('publishBtn').textContent = '发布到网站';
+    });
+  };
+  $('existing').addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-del]');
+    if (!btn) return;
+    var idx = Number(btn.getAttribute('data-del'));
+    if (!confirm('确定删除这条公开记录吗？')) return;
+    if (!token) { show('请先填令牌。', 'err'); return; }
+    loadRecords().then(function (cur) {
+      var list = cur.list.slice();
+      list.splice(idx, 1);
+      return commit(list, cur.sha, '删除一条公开记录').then(function () { return list; });
+    }).then(function (list) {
+      renderList(list);
+      show('已删除。', 'ok');
+    }).catch(function (err) { show(friendly(err), 'err'); });
+  });
+  loadRecords().then(function (cur) { renderList(cur.list); })
+    .catch(function (e) { $('existing').innerHTML = '<p class="muted-note">暂时读不到记录列表（' + esc(friendly(e)) + '）</p>'; });
+})();
+</script>
+</body>
+</html>
