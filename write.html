@@ -112,8 +112,10 @@
     </div>
     <div class="actions">
       <button class="btn" id="saveTokenBtn" type="button">记住这个令牌</button>
+      <button class="btn" id="checkTokenBtn" type="button">检查令牌</button>
       <button class="btn" id="clearTokenBtn" type="button">清除令牌</button>
     </div>
+    <div id="tokenMsg" class="msg"></div>
   </div>
 
   <div class="card">
@@ -160,6 +162,11 @@
   function show(msg, type) {
     var el = $('msg');
     el.className = 'msg ' + type;
+    el.innerHTML = msg;
+  }
+  function showToken(msg, type) {
+    var el = $('tokenMsg');
+    el.className = 'msg ' + type;
     el.textContent = msg;
   }
   function esc(s) {
@@ -194,8 +201,8 @@
   }
   function friendly(err) {
     var s = String(err && err.message || err);
-    if (/401|Bad credentials/i.test(s)) return '令牌不对或已过期，请重新领取并保存。';
-    if (/403|resource not accessible/i.test(s)) return '令牌权限不够，请确认 Contents 选了 Read and write，且只勾选了 datian88/datian88.github.io。';
+    if (/401|Bad credentials/i.test(s)) return '令牌不对或没粘全：请回到 GitHub 绿色框点右侧「复制」图标重新复制整串，再粘进来点「记住这个令牌」。';
+    if (/403|resource not accessible|404/i.test(s)) return '令牌权限或仓库不对：请确认 Contents 选了 Read and write，且 Repository access 勾选了 datian88/datian88.github.io。';
     if (/Failed to fetch|NetworkError/i.test(s)) return '网络连不上 GitHub，稍后再试，或换个网络。';
     return '操作失败：' + s;
   }
@@ -239,7 +246,28 @@
   $('clearTokenBtn').onclick = function () {
     localStorage.removeItem(KEY);
     refreshTokenUI();
-    show('令牌已清除。', 'ok');
+    showToken('令牌已清除。', 'ok');
+  };
+  $('checkTokenBtn').onclick = function () {
+    var v = $('token').value.trim();
+    if (!v) { showToken('令牌框是空的，请先粘贴再点「记住这个令牌」。', 'err'); return; }
+    localStorage.setItem(KEY, v);
+    refreshTokenUI();
+    $('checkTokenBtn').disabled = true;
+    $('checkTokenBtn').textContent = '检查中…';
+    fetch('https://api.github.com/user', { headers: { 'Authorization': 'Bearer ' + v, 'Accept': 'application/vnd.github+json' } })
+      .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, status: r.status, data: d }; }); })
+      .then(function (u) {
+        if (!u.ok) throw new Error('HTTP ' + u.status + ' ' + (u.data.message || ''));
+        return loadRecords().then(function (cur) {
+          showToken('令牌可用 ✓ 账号：' + u.data.login + '，能读到 ' + cur.list.length + ' 条公开记录。现在填标题和正文就能发布了。', 'ok');
+        });
+      })
+      .catch(function (e) { showToken(friendly(e), 'err'); })
+      .finally(function () {
+        $('checkTokenBtn').disabled = false;
+        $('checkTokenBtn').textContent = '检查令牌';
+      });
   };
   $('publishBtn').onclick = function () {
     var title = $('title').value.trim(), content = $('content').value.trim(), date = $('date').value;
