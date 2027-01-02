@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>修改网站称呼 · 老登的个人网站</title>
+<style>
+  :root {
+    --paper: #faf7f2; --card: #fffdf9; --ink: #2f2a24; --ink-soft: #5d554b;
+    --muted: #958b7e; --line: #e8e0d5; --line-strong: #d8ccbc; --accent: #b4643f;
+    --ok: #5e7d5a; --err: #b44b3c;
+    --serif: "Songti SC", "STSong", "Noto Serif SC", Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 15px; line-height: 1.75; -webkit-font-smoothing: antialiased; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+  header { border-bottom: 1px solid var(--line); background: rgba(250,247,242,.94); backdrop-filter: blur(8px); }
+  .nav { display: flex; align-items: center; gap: 18px; min-height: 62px; flex-wrap: wrap; }
+  .nav .brand { font-family: var(--serif); font-size: 19px; letter-spacing: .06em; font-weight: 600; color: var(--ink); }
+  .nav .spacer { flex: 1; }
+  .nav a { font-size: 13px; color: var(--ink-soft); }
+  .nav a:hover { color: var(--accent); text-decoration: none; }
+  main { padding: 42px 0 70px; }
+  .kicker { font-size: 12px; letter-spacing: .16em; color: var(--accent); margin-bottom: 10px; }
+  h1 { font-family: var(--serif); font-size: clamp(26px, 5vw, 36px); margin: 0 0 12px; font-weight: 600; }
+  h2 { font-family: var(--serif); font-size: 21px; margin: 0 0 14px; font-weight: 600; }
+  .lead { color: var(--ink-soft); margin: 0 0 28px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 24px; margin-bottom: 18px; }
+  label { display: block; font-size: 13px; font-weight: 600; color: var(--ink-soft); margin: 0 0 6px; }
+  .field { margin-bottom: 18px; }
+  input[type=text], input[type=password] {
+    width: 100%; border: 1px solid var(--line-strong); background: #fff; color: var(--ink);
+    border-radius: 8px; padding: 10px 12px; font: inherit; font-size: 15px; outline: none;
+  }
+  input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(180,100,63,.12); }
+  .hint { font-size: 12px; color: var(--muted); margin-top: 5px; }
+  .actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 8px; }
+  .btn { display: inline-block; border: 1px solid var(--line-strong); background: var(--card); color: var(--ink-soft);
+    padding: 9px 18px; border-radius: 8px; font-size: 14px; cursor: pointer; font-family: inherit; }
+  .btn:hover { background: #f6efe6; text-decoration: none; }
+  .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn-primary:hover { background: #9e5534; }
+  .btn:disabled { opacity: .55; cursor: not-allowed; }
+  .msg { border-radius: 8px; padding: 12px 15px; font-size: 14px; margin: 14px 0; display: none; }
+  .msg.ok { display: block; background: #f1f7ef; border: 1px solid #c8d9c4; color: #3e5d3a; }
+  .msg.err { display: block; background: #fdf1ee; border: 1px solid #eac7bf; color: var(--err); }
+  .check-row { display: flex; align-items: flex-start; gap: 8px; font-size: 13px; color: var(--ink-soft); margin: 10px 0; }
+  .check-row input { margin: 4px 0 0; }
+  .current { font-family: var(--serif); font-size: 18px; color: var(--accent); }
+  .muted-note { color: var(--muted); font-size: 12px; }
+  footer { border-top: 1px solid var(--line); padding: 22px 0; color: var(--muted); font-size: 12px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <span class="brand">老登的个人网站</span>
+    <span class="spacer"></span>
+    <a href="./">← 返回主页</a>
+    <a href="./write.html">写记录</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="kicker">自己动手 · 全站同步</div>
+  <h1>修改网站里的称呼</h1>
+  <p class="lead">改一次，主页标题、自我介绍、联系区、结构化档案和写记录页里的称呼会一起更新。当前称呼是：<span class="current" id="currentName">读取中…</span></p>
+
+  <div class="card">
+    <h2>填入新称呼</h2>
+    <div class="field">
+      <label for="newName">想让别人怎么称呼你</label>
+      <input type="text" id="newName" placeholder="例如：老登、老张、张师傅">
+      <div class="hint">建议 1–10 个字，别带特殊符号</div>
+    </div>
+    <label class="check-row">
+      <input type="checkbox" id="alsoRecords">
+      <span>同时替换已发布记录里出现的旧称呼（默认不勾选，保留当时记录的原样）</span>
+    </label>
+    <div class="field" style="margin-top:18px;">
+      <label for="token">GitHub 通行令牌（写记录页填过的话，这里会自动带出来）</label>
+      <input type="password" id="token" placeholder="github_pat_..." autocomplete="off">
+      <div class="hint" id="tokenStatus">尚未保存令牌</div>
+    </div>
+    <div id="msg" class="msg"></div>
+    <div class="actions">
+      <button class="btn btn-primary" id="saveBtn" type="button">保存新称呼</button>
+      <a class="btn" href="./">回到主页</a>
+    </div>
+    <p class="muted-note" style="margin-top:14px;">修改后会写入你的 GitHub 仓库，约几十秒后生效；令牌只保存在你这台设备的浏览器里。</p>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="./">← 回到个人网站</a> · <a href="./write.html">写一条公开记录</a>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var REPO = 'datian88/datian88.github.io';
+  var KEY = 'laodeng_github_token';
+  var $ = function (id) { return document.getElementById(id); };
+  var token = localStorage.getItem(KEY) || '';
+
+  function show(msg, type) { var el = $('msg'); el.className = 'msg ' + type; el.innerHTML = msg; }
+  function escHtml(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function escJson(s) {
+    return String(s).replace(/\\/g, '\\\\').replace(/"/g, '\\"').replace(/\n/g, '\\n').replace(/\r/g, '\\r').replace(/\t/g, '\\t');
+  }
+  function b64ToUtf8(b64) {
+    var bin = atob(b64.replace(/\s/g, ''));
+    var bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder('utf-8').decode(bytes);
+  }
+  function utf8ToB64(str) {
+    var bytes = new TextEncoder().encode(str);
+    var bin = '';
+    for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin);
+  }
+  function getFile(name) {
+    return fetch('https://api.github.com/repos/' + REPO + '/contents/' + name + '?t=' + Date.now(), {
+      cache: 'no-store',
+      headers: { 'Authorization': 'Bearer ' + token, 'Accept': 'application/vnd.github+json' }
+    }).then(function (r) {
+      if (!r.ok) return r.json().then(function (e) { throw new Error('HTTP ' + r.status + ' ' + (e.message || '')); });
+      return r.json();
+    }).then(function (d) { return { sha: d.sha, text: b64ToUtf8(d.content) }; });
+  }
+  function putFile(name, sha, text, message) {
+    return fetch('https://api.github.com/repos/' + REPO + '/contents/' + name, {
+      method: 'PUT',
+      headers: { 'Authorization': 'Bearer ' + token, 'Accept': 'application/vnd.github+json', 'Content-Type': 'application/json' },
+      body: JSON.stringify({ message: message, content: utf8ToB64(text), sha: sha })
+    }).then(function (r) {
+      if (!r.ok) return r.json().then(function (e) { throw new Error('HTTP ' + r.status + ' ' + (e.message || '')); });
+      return r.json();
+    });
+  }
+  function friendly(e) {
+    var s = String(e && e.message || e);
+    if (/401|Bad credentials/i.test(s)) return '令牌不对或没粘全，请回到写记录页重新复制保存一次。';
+    if (/403|404|resource not accessible/i.test(s)) return '令牌权限不够，请确认 Contents 选了 Read and write，且勾选了 datian88/datian88.github.io。';
+    if (/Failed to fetch|NetworkError/i.test(s)) return '网络连不上 GitHub，稍后再试。';
+    return '操作失败：' + s;
+  }
+  function refreshTokenUI() {
+    token = localStorage.getItem(KEY) || $('token').value.trim();
+    $('token').value = token;
+    $('tokenStatus').textContent = token ? '已保存令牌，可以直接改称呼' : '尚未保存令牌，请粘贴写记录页用过的那个令牌';
+  }
+
+  refreshTokenUI();
+  fetch('./about.json?t=' + Date.now(), { cache: 'no-store' })
+    .then(function (r) { return r.json(); })
+    .then(function (d) { $('currentName').textContent = d.name || '未知'; })
+    .catch(function () { $('currentName').textContent = '老登'; });
+
+  $('saveBtn').onclick = function () {
+    var newName = $('newName').value.trim();
+    var rawToken = $('token').value.trim();
+    if (rawToken) { localStorage.setItem(KEY, rawToken); token = rawToken; }
+    if (!token) { show('请先填入写记录页用过的 GitHub 令牌。', 'err'); return; }
+    if (!newName) { show('先填新称呼。', 'err'); return; }
+    if (/[<>"'\\]/.test(newName)) { show('称呼里别带 < > " \' \\ 这些符号。', 'err'); return; }
+    $('saveBtn').disabled = true;
+    $('saveBtn').textContent = '正在更新…';
+    var oldName = '';
+    getFile('about.json').then(function (f) {
+      var d = JSON.parse(f.text);
+      oldName = d.name || '老登';
+      if (oldName === newName) throw new Error('新称呼和现在一样，不用改。');
+      var files = [
+        { name: 'index.html', esc: escHtml },
+        { name: 'about.json', esc: escJson },
+        { name: 'write.html', esc: escHtml },
+        { name: 'profile.html', esc: escHtml }
+      ];
+      if ($('alsoRecords').checked) files.push({ name: 'records.json', esc: escJson });
+      var chain = Promise.resolve();
+      files.forEach(function (item) {
+        chain = chain.then(function () {
+          return getFile(item.name).then(function (cur) {
+            var updated = cur.text.split(oldName).join(item.esc(newName));
+            return putFile(item.name, cur.sha, updated, '修改网站称呼：' + oldName + ' → ' + newName);
+          });
+        });
+      });
+      return chain;
+    }).then(function () {
+      $('currentName').textContent = newName;
+      $('newName').value = '';
+      show('改好了！约几十秒后 <a href="./">回到主页</a> 就能看到新称呼「' + escHtml(newName) + '」。', 'ok');
+    }).catch(function (e) { show(friendly(e), 'err'); })
+      .finally(function () { $('saveBtn').disabled = false; $('saveBtn').textContent = '保存新称呼'; });
+  };
+})();
+</script>
+</body>
+</html>
